@@ -1,0 +1,117 @@
+
+Running 3 tests using 3 workers
+
+  ✘  1 [chromium] › src\tests\checkout\purchase.spec.ts:32:7 › End-to-End Purchase Flow › should complete realistic E2E user checkout journey @e2e @critical (6.3s)
+  ✘  3 [webkit] › src\tests\checkout\purchase.spec.ts:32:7 › End-to-End Purchase Flow › should complete realistic E2E user checkout journey @e2e @critical (9.6s)
+  ✘  2 [firefox] › src\tests\checkout\purchase.spec.ts:32:7 › End-to-End Purchase Flow › should complete realistic E2E user checkout journey @e2e @critical (30.2s)
+
+
+  1) [chromium] › src\tests\checkout\purchase.spec.ts:32:7 › End-to-End Purchase Flow › should complete realistic E2E user checkout journey @e2e @critical 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: ' Cart' }) resolved to 4 elements:
+        1) <button tabindex="0" _ngcontent-rcb-c38="" class="btn btn-custom" routerlink="/dashboard/cart">…</button> aka getByRole('button', { name: '   Cart' })
+        2) <button _ngcontent-rcb-c39="" class="btn w-10 rounded">…</button> aka getByRole('button', { name: ' Add To Cart' }).first()
+        3) <button _ngcontent-rcb-c39="" class="btn w-10 rounded">…</button> aka getByRole('button', { name: ' Add To Cart' }).nth(1)
+        4) <button _ngcontent-rcb-c39="" class="btn w-10 rounded">…</button> aka getByRole('button', { name: ' Add To Cart' }).nth(2)
+
+    Call log:
+    [2m  - waiting for getByRole('button', { name: ' Cart' })[22m
+
+
+       at ..\pages\dashboard.page.ts:67
+
+      65 |    */
+      66 |   async goToCart(): Promise<void> {
+    > 67 |     await this.cartLink.click();
+         |                         ^
+      68 |   }
+      69 |
+      70 |   /**
+        at DashboardPage.goToCart (D:\AI_Test\src\pages\dashboard.page.ts:67:25)
+        at D:\AI_Test\src\tests\checkout\purchase.spec.ts:49:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-purchase-End-to-E-26f24-eckout-journey-e2e-critical-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\checkout-purchase-End-to-E-26f24-eckout-journey-e2e-critical-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-purchase-End-to-E-26f24-eckout-journey-e2e-critical-chromium\error-context.md
+
+  2) [firefox] › src\tests\checkout\purchase.spec.ts:32:7 › End-to-End Purchase Flow › should complete realistic E2E user checkout journey @e2e @critical 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: page.goto: Test timeout of 30000ms exceeded.
+    Call log:
+    [2m  - navigating to "https://rahulshettyacademy.com/client/#/auth/login", waiting until "load"[22m
+
+
+       at ..\pages\base.page.ts:21
+
+      19 |   async navigate(path: string): Promise<void> {
+      20 |     const targetPath = path.startsWith('/') ? `#${path}` : `#/${path}`;
+    > 21 |     await this.page.goto(targetPath);
+         |                     ^
+      22 |   }
+      23 |
+      24 |   /**
+        at LoginPage.navigate (D:\AI_Test\src\pages\base.page.ts:21:21)
+        at LoginPage.goto (D:\AI_Test\src\pages\login.page.ts:32:16)
+        at D:\AI_Test\src\tests\checkout\purchase.spec.ts:40:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-purchase-End-to-E-26f24-eckout-journey-e2e-critical-firefox\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\checkout-purchase-End-to-E-26f24-eckout-journey-e2e-critical-firefox\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-purchase-End-to-E-26f24-eckout-journey-e2e-critical-firefox\error-context.md
+
+  3) [webkit] › src\tests\checkout\purchase.spec.ts:32:7 › End-to-End Purchase Flow › should complete realistic E2E user checkout journey @e2e @critical 
+
+    Error: locator.click: Error: strict mode violation: getByRole('button', { name: ' Cart' }) resolved to 4 elements:
+        1) <button tabindex="0" _ngcontent-ben-c38="" class="btn btn-custom" routerlink="/dashboard/cart">…</button> aka getByRole('button', { name: '   Cart' })
+        2) <button _ngcontent-ben-c39="" class="btn w-10 rounded">…</button> aka getByRole('button', { name: ' Add To Cart' }).first()
+        3) <button _ngcontent-ben-c39="" class="btn w-10 rounded">…</button> aka getByRole('button', { name: ' Add To Cart' }).nth(1)
+        4) <button _ngcontent-ben-c39="" class="btn w-10 rounded">…</button> aka getByRole('button', { name: ' Add To Cart' }).nth(2)
+
+    Call log:
+    [2m  - waiting for getByRole('button', { name: ' Cart' })[22m
+
+
+       at ..\pages\dashboard.page.ts:67
+
+      65 |    */
+      66 |   async goToCart(): Promise<void> {
+    > 67 |     await this.cartLink.click();
+         |                         ^
+      68 |   }
+      69 |
+      70 |   /**
+        at DashboardPage.goToCart (D:\AI_Test\src\pages\dashboard.page.ts:67:25)
+        at D:\AI_Test\src\tests\checkout\purchase.spec.ts:49:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\checkout-purchase-End-to-E-26f24-eckout-journey-e2e-critical-webkit\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\checkout-purchase-End-to-E-26f24-eckout-journey-e2e-critical-webkit\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\checkout-purchase-End-to-E-26f24-eckout-journey-e2e-critical-webkit\error-context.md
+
+  3 failed
+    [chromium] › src\tests\checkout\purchase.spec.ts:32:7 › End-to-End Purchase Flow › should complete realistic E2E user checkout journey @e2e @critical 
+    [firefox] › src\tests\checkout\purchase.spec.ts:32:7 › End-to-End Purchase Flow › should complete realistic E2E user checkout journey @e2e @critical 
+    [webkit] › src\tests\checkout\purchase.spec.ts:32:7 › End-to-End Purchase Flow › should complete realistic E2E user checkout journey @e2e @critical 
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
