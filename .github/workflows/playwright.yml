@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    # Daily smoke tests — weekdays at 4:30 AM UTC (10:00 AM IST)
+    - cron: '30 4 * * 1-5'
+    # Weekly full regression — every Sunday at midnight UTC (5:30 AM IST)
+    - cron: '0 0 * * 0'
   workflow_dispatch:
     inputs:
       project:
